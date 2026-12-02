@@ -2,65 +2,52 @@ package br.com.senai.infoa.backend.projeto_venda.controllers;
 
 import java.util.List;
 
-
-import org.springframework.beans.factory.annotation.Autowired;
-
 import org.springframework.web.bind.annotation.GetMapping;
-
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-
 import org.springframework.web.bind.annotation.RestController;
-
 import org.springframework.web.bind.annotation.PathVariable;
 
-
-
+import br.com.senai.infoa.backend.projeto_venda.models.Cliente;
 import br.com.senai.infoa.backend.projeto_venda.services.ClienteService;
 
-import br.com.senai.infoa.backend.projeto_venda.models.Cliente;
 
-
-
-@RestController 
-
+@RestController
 @RequestMapping("/cliente")
-
 public class ClienteController {
 
- 
+  private final ClienteService clienteService;
 
-  @Autowired 
+  public ClienteController(ClienteService clienteService) {
+    this.clienteService = clienteService;
+  }
 
-  private ClienteService clienteService;    
+  @GetMapping("/contar")
+  public Long contar() {
+    return clienteService.contar();
+  }
 
+  @GetMapping("/listar")
+  public List<Cliente> listar() {
+    return clienteService.listar();
+  }
 
- @GetMapping("/contar")
+  @GetMapping("/buscar/{id}")
+  public Cliente buscarPorId(@PathVariable Integer id) {
+    return clienteService.buscarPorId(id);
+  }
 
- public Long contar() {
+  @PostMapping("/cadastrar")
+  public Cliente cadastrar(@RequestBody Cliente cliente) {
+    return clienteService.cadastrar(cliente);
+  }
 
-   return clienteService.contar();
+  @PostMapping("/login")
+  public Cliente login(@RequestBody LoginRequest request) {
+    return clienteService.login(request.email(), request.senha());
+  }
 
- }
-
-  
-
- @GetMapping("/listar")
-
- public List<Cliente> listar() {
-
-   return clienteService.listar();
-
- }
-
-
- @GetMapping("/buscar/{id}")
-
- public Cliente buscarPorId(@PathVariable Integer id) {
-
-   return clienteService.buscarPorId(id);
-
- }
-
-
+  public record LoginRequest(String email, String senha) {
+  }
 }
-
